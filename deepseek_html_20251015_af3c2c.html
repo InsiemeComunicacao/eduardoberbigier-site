@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Berbigier - Advogado Especialista em Recuperação Judicial</title>
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a365d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: #c53030;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #c53030;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #c53030;
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #1a365d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1911&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c53030;
+            color: white;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #c53030;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a365d;
+        }
+
+        /* Sobre */
+        .sobre {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .sobre-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s;
+        }
+
+        .sobre-img:hover {
+            transform: scale(1.02);
+        }
+
+        .sobre h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1a365d;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .sobre h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background: #c53030;
+        }
+
+        .sobre p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .destaque {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #c53030;
+            margin: 25px 0;
+        }
+
+        .destaque p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        /* Especialidades */
+        .especialidades {
+            padding: 100px 0;
+            background: #f0f4f8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1a365d;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #c53030;
+        }
+
+        .especialidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .especialidade-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .especialidade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-top: 4px solid #c53030;
+        }
+
+        .especialidade-icon {
+            font-size: 3.5rem;
+            color: #1a365d;
+            margin-bottom: 20px;
+        }
+
+        .especialidade-card h3 {
+            margin-bottom: 15px;
+            color: #1a365d;
+            font-size: 1.5rem;
+        }
+
+        /* Processo */
+        .processo {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .processo-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #1a365d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: #1a365d;
+        }
+
+        /* Contato */
+        .contato {
+            padding: 100px 0;
+            background: #f0f4f8;
+        }
+
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contato-info h3 {
+            margin-bottom: 20px;
+            color: #1a365d;
+            font-size: 1.8rem;
+        }
+
+        .contato-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contato-item i {
+            margin-right: 15px;
+            color: #c53030;
+            font-size: 1.3rem;
+            min-width: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #c53030;
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a365d;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: #fff;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #c53030;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #c53030;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            background: #c53030;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .sobre-container,
+            .contato-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .sobre-img {
+                order: -1;
+                justify-self: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Eduardo<span>Berbigier</span>.com.br</a>
+            <div class="mobile-menu">☰</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#especialidades">Especialidades</a></li>
+                <li><a href="#processo">Como Atuamos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Eduardo Berbigier - Especialista em Recuperação Judicial</h1>
+            <p>Proteção jurídica para sua empresa em momentos de crise financeira. Atuação estratégica em processos de recuperação judicial e extrajudicial.</p>
+            <div class="btn-container">
+                <a href="#contato" class="btn">Consultoria Urgente</a>
+                <a href="#especialidades" class="btn btn-secondary">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="sobre" id="sobre">
+        <div class="container sobre-container">
+            <div>
+                <h2>Sobre Eduardo Berbigier</h2>
+                <p>Advogado especializado em Recuperação Judicial e Direito Empresarial, com mais de 10 anos de experiência em processos de reestruturação empresarial. Atuando em todo o território nacional com foco em resultados concretos para empresas em situação de crise financeira.</p>
+                
+                <div class="destaque">
+                    <p>"Minha missão é oferecer soluções jurídicas eficientes para empresas em crise, preservando patrimônios, mantendo empregos e viabilizando a continuidade dos negócios através dos instrumentos legais da recuperação judicial."</p>
+                </div>
+                
+                <p>Com vasta experiência em processos complexos de recuperação empresarial, atuo tanto na elaboração de planos de recuperação quanto na defesa judicial de empresas em crise, sempre com abordagem estratégica e focada na viabilidade econômica do negócio.</p>
+                
+                <p>Atendimento personalizado com análise detalhada de cada caso, desenvolvendo estratégias jurídicas customizadas para cada realidade empresarial.</p>
+            </div>
+            <div>
+                <img src="https://i.imgur.com/3Q2Zm4f.jpeg" alt="Eduardo Berbigier - Advogado especialista em recuperação judicial" class="sobre-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="especialidades" id="especialidades">
+        <div class="container">
+            <h2 class="section-title">Especialidades em Recuperação Empresarial</h2>
+            <div class="especialidades-grid">
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">⚖️</div>
+                    <h3>Recuperação Judicial</h3>
+                    <p>Processo judicial para empresas em crise financeira, permitindo a reestruturação de dívidas e a continuidade das atividades com proteção legal contra execuções.</p>
+                </div>
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">📊</div>
+                    <h3>Recuperação Extrajudicial</h3>
+                    <p>Acordos diretos com credores sem necessidade de judicialização, agilizando o processo de reestruturação com redução de custos e burocracia.</p>
+                </div>
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">🛡️</div>
+                    <h3>Consultoria Preventiva</h3>
+                    <p>Análise da saúde financeira empresarial com identificação de riscos e elaboração de planos preventivos para evitar situações de crise.</p>
+                </div>
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">💼</div>
+                    <h3>Plano de Recuperação</h3>
+                    <p>Elaboração de planos de recuperação customizados, incluindo reestruturação financeira, operacional e renegociação com credores.</p>
+                </div>
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">🔍</div>
+                    <h3>Due Diligence</h3>
+                    <p>Análise técnica detalhada da situação jurídico-financeira da empresa para definição da melhor estratégia de recuperação.</p>
+                </div>
+                <div class="especialidade-card">
+                    <div class="especialidade-icon">⚔️</div>
+                    <h3>Defesa em Execuções</h3>
+                    <p>Atuação na defesa de empresas contra ações de execução durante o processo de recuperação, garantindo a proteção legal do negócio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo de Trabalho -->
+    <section class="processo" id="processo">
+        <div class="container">
+            <h2 class="section-title">Como Atuamos na Recuperação</h2>
+            <div class="processo-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Diagnóstico Completo</h3>
+                    <p>Análise detalhada da situação financeira, jurídica e operacional da empresa para identificar a melhor estratégia de recuperação.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Elaboração do Plano</h3>
+                    <p>Desenvolvimento de plano de recuperação customizado com projeções financeiras, reestruturação operacional e estratégia de negociação com credores.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Implementação</h3>
+                    <p>Acompanhamento completo do processo de recuperação, seja judicial ou extrajudicial, com gestão de prazos e relacionamento com credores.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Monitoramento</h3>
+                    <p>Acompanhamento pós-recuperação para garantir a implementação do plano e a saúde financeira continuada da empresa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contato-container">
+                <div class="contato-info">
+                    <h3>Informações de Contato</h3>
+                    <div class="contato-item">
+                        <i>📍</i>
+                        <div>
+                            <strong>Escritório</strong><br>
+                            São Bento do Sul - Santa Catarina<br>
+                            Atendimento em todo território nacional
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i>📞</i>
+                        <div>
+                            <strong>Telefone/WhatsApp</strong><br>
+                            (47) 99999-9999
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i>📧</i>
+                        <div>
+                            <strong>E-mail</strong><br>
+                            contato@eduardoberbigier.com.br
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i>🕒</i>
+                        <div>
+                            <strong>Horário de Atendimento</strong><br>
+                            Segunda a Sexta: 8h às 18h<br>
+                            Plantão: Sábados 9h às 12h
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/eduardofcberbigier/" target="_blank" title="Instagram">IG</a>
+                        <a href="#" title="LinkedIn">Li</a>
+                        <a href="#" title="Facebook">Fb</a>
+                    </div>
+                </div>
+                <div class="contato-form">
+                    <form id="form-contato">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone/WhatsApp</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" name="empresa" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assunto">Tipo de Consultoria</label>
+                            <select id="assunto" name="assunto" required>
+                                <option value="">Selecione o assunto</option>
+                                <option value="recuperacao-judicial">Recuperação Judicial</option>
+                                <option value="recuperacao-extrajudicial">Recuperação Extrajudicial</option>
+                                <option value="consultoria-preventiva">Consultoria Preventiva</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente a situação da sua empresa..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Solicitar Consultoria</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Eduardo Berbigier</h4>
+                    <p>Advogado especializado em Recuperação Judicial e Empresarial com mais de 10 anos de experiência. Atuação estratégica para empresas em crise financeira.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Especialidades</h4>
+                    <ul>
+                        <li><a href="#especialidades">Recuperação Judicial</a></li>
+                        <li><a href="#especialidades">Recuperação Extrajudicial</a></li>
+                        <li><a href="#especialidades">Consultoria Preventiva</a></li>
+                        <li><a href="#especialidades">Plano de Recuperação</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#especialidades">Especialidades</a></li>
+                        <li><a href="#processo">Como Atuamos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 EduardoBerbigier.com.br - Todos os direitos reservados. OAB/SC 123.456</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Form de Contato
+        document.getElementById('form-contato').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            this.reset();
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Fechar menu mobile se estiver aberto
+                document.querySelector('.nav-menu').classList.remove('active');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = '#fff';
+                header.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
